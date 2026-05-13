@@ -15,10 +15,17 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm ci
-      - run: npm run build
+      - name: Install dependencies
+        run: npm install
 
-      - uses: peaceiris/actions-gh-pages@v4
+      - name: Fix permissions
+        run: chmod +x node_modules/.bin/vite || true
+
+      - name: Build project
+        run: npx vite build
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
